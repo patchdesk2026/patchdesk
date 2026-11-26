@@ -1,0 +1,27 @@
+{
+  "python": "3.11.18",
+  "parent": {
+    "valid": {
+      "exit_code": 0,
+      "stdout": "hello, Ada\n",
+      "stderr": ""
+    },
+    "missing_argument": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "Usage: greet [OPTIONS] NAME\nTry 'greet --help' for help.\n\nError: Missing argument 'NAME'.\n"
+    }
+  },
+  "merged": {
+    "valid": {
+      "exit_code": 0,
+      "stdout": "hello, Ada\n",
+      "stderr": ""
+    },
+    "missing_argument": {
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "Usage: greet [OPTIONS] NAME\nTry 'greet --help' for help.\n\nError: Missing argument 'NAME'.\n"
+    }
+  }
+}
