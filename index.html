@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Command comparisons · Patchdesk</title><style>
-:root{font:100%/1.5 system-ui,sans-serif;color:#2b2a26;background:#f8f7f2;color-scheme:light}*{box-sizing:border-box}body{max-width:62rem;padding:clamp(1rem,5vw,4rem);margin:auto}header,footer{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}header{border-bottom:1px solid #bdbab0;padding-bottom:1rem}header b{font-size:1.5rem;letter-spacing:-.06em}h1{font:normal clamp(2.7rem,7vw,5rem)/1 Georgia,serif;letter-spacing:-.055em;margin:2.5rem 0 1rem}p{max-width:46rem}a{color:inherit;text-underline-offset:.2em}fieldset{border:0;padding:0;margin:2rem 0 0;min-width:0}legend{font-weight:650;margin-bottom:.6rem}fieldset>input{position:absolute;opacity:0}label{display:inline-block;border:1px solid #8e8a80;border-radius:4px;padding:.65rem .9rem;margin:0 .25rem .55rem 0;cursor:pointer}input:checked+label{background:#302f29;color:#faf9f3}input:focus-visible+label{outline:3px solid #736043;outline-offset:3px}.result{display:none}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.result h2{font-size:1.2rem;margin:.8rem 0}.cols article{border-top:2px solid #34342c;padding:.8rem 0}.cols h3{font-size:1.05rem;margin:0}.cols h3 a{font:normal .9rem monospace}.cols dt{font-size:.89rem;color:#555248;margin-top:.65rem}.cols dd{margin:0}.cols pre{font:normal .98rem/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.18rem 0}.empty{color:#615f55}#valid:checked~.valid,#missing:checked~.missing{display:block}footer{border-top:1px solid #bdbab0;margin-top:1.6rem;padding-top:1rem;font-size:.9rem}@media(max-width:36rem){.cols{grid-template-columns:1fr;gap:.4rem}h1{margin-top:1.8rem}}
+:root{font:100%/1.5 system-ui,sans-serif;color:#2b2a26;background:#f8f7f2;color-scheme:light}*{box-sizing:border-box}body{max-width:62rem;padding:clamp(1rem,5vw,4rem);margin:auto}header,footer{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}header{border-bottom:1px solid #bdbab0;padding-bottom:1rem}header b{font-size:1.5rem;letter-spacing:-.06em}h1{font:normal clamp(2.7rem,7vw,5rem)/1 Georgia,serif;letter-spacing:-.055em;margin:2.5rem 0 1rem}p{max-width:46rem}a{color:inherit;text-underline-offset:.2em}fieldset{border:0;padding:0;margin:2rem 0 0;min-width:0}legend{font-weight:650;margin-bottom:.6rem}fieldset>input{position:absolute;opacity:0}fieldset>label{display:inline-block;border:1px solid #8e8a80;border-radius:4px;padding:.65rem .9rem;margin:0 .25rem .55rem 0;cursor:pointer}input:checked+label{background:#302f29;color:#faf9f3}input:focus-visible+label{outline:3px solid #736043;outline-offset:3px}.result{display:none}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.result h2{font-size:1.2rem;margin:.8rem 0}.cols article{border-top:2px solid #34342c;padding:.8rem 0}.cols h3{font-size:1.05rem;margin:0}.cols h3 a{font:normal .9rem monospace}.cols dt{font-size:.89rem;color:#555248;margin-top:.65rem}.cols dd{margin:0}.cols pre{font:normal .98rem/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:.18rem 0}.empty{color:#615f55}#valid:checked~.valid,#missing:checked~.missing{display:block}footer{border-top:1px solid #bdbab0;margin-top:1.6rem;padding-top:1rem;font-size:.9rem}@media(max-width:36rem){.cols{grid-template-columns:1fr;gap:.4rem}h1{margin-top:1.8rem}}
 
 .result-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:.8rem 0}
 .result-heading h2{margin:0}
@@ -13,8 +13,9 @@
 .import-tools button,.import-tools select{font:inherit}
 .import-tools button{cursor:pointer}
 .import-actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-.import-actions label{border:0;padding:0;font-weight:650}
-.import-actions input{max-width:100%;font:inherit}
+.import-file{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.import-actions label,.import-actions button{padding:.45rem .8rem;border:1px solid #817e73;border-radius:4px;background:#fffefa;color:inherit;font-weight:620;cursor:pointer}
+.import-file:focus-visible + label,.import-actions button:focus-visible{outline:3px solid #736043;outline-offset:3px}
 .import-message:empty{display:none}
 .import-message,.result-summary{margin:.6rem 0;color:#59574f}
 #case-picker{display:block;margin:.3rem 0 1rem;max-width:100%;font:inherit}
@@ -27,8 +28,8 @@
 </style>
 <script defer src="compare-runs.js"></script><header><b>Patchdesk</b><a href="https://github.com/pallets/click/pull/3921">pallets/click #3921</a></header><main><h1>One command, two commits.</h1><p>Did the Python 3.11 cleanup change what a script sees? We ran the same small greeting command on the merge commit and its first parent. Choose an input to compare the recorded output.</p><section class="import-tools" id="import-tools" hidden aria-label="Compare saved runs">
   <div class="import-actions">
+    <input class="import-file" id="run-file" type="file" accept=".json,application/json" aria-describedby="import-privacy">
     <label for="run-file">Import run results</label>
-    <input id="run-file" type="file" accept=".json,application/json" aria-describedby="import-privacy">
     <button type="button" id="use-example" hidden>Use Click example</button>
   </div>
   <p id="import-privacy" class="import-message">Choose a JSON file with before and after results. It stays in this browser.</p>
