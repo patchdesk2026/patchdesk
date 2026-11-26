@@ -2,6 +2,8 @@
 
 Patchdesk helps developers check what a dependency update changes before they ship it. This prototype puts the output and exit codes from two revisions side by side. Open `index.html` in a browser and switch between the two inputs to inspect the recorded results.
 
+Use **Download Markdown** to save the selected comparison for a pull request or release note. Each report includes the two commit links, exit codes, stdout, and stderr. You can also read the reports on GitHub for [`greet Ada`](reports/click-greet-ada.md) and [`greet`](reports/click-greet.md).
+
 ## Click #3921
 
 We ran a small `greet` command against the first parent and the merge commit for [Click #3921](https://github.com/pallets/click/pull/3921). On Python 3.11.18, both revisions returned exit code 0 with a name and exit code 2 without one. Standard output and standard error also matched for these two inputs. The [recorded output](results.json) includes both streams for each run.
